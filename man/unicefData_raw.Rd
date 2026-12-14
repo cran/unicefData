@@ -13,10 +13,11 @@ unicefData_raw(
   end_year = NULL,
   max_retries = 3,
   version = NULL,
-  page_size = 1e+05,
   verbose = TRUE,
   totals = FALSE,
-  labels = "id"
+  labels = "id",
+  fallback_dataflows = TRUE,
+  subnational = FALSE
 )
 
 unicefdata_raw(
@@ -27,10 +28,11 @@ unicefdata_raw(
   end_year = NULL,
   max_retries = 3,
   version = NULL,
-  page_size = 1e+05,
   verbose = TRUE,
   totals = FALSE,
-  labels = "id"
+  labels = "id",
+  fallback_dataflows = TRUE,
+  subnational = FALSE
 )
 }
 \arguments{
@@ -48,13 +50,20 @@ unicefdata_raw(
 
 \item{version}{Character string of SDMX version (e.g. "1.0").}
 
-\item{page_size}{Integer, number of rows per page.}
-
 \item{verbose}{Logical, print progress messages.}
 
 \item{totals}{Logical, include total aggregations.}
 
 \item{labels}{Character, label format ("id" or "name").}
+
+\item{fallback_dataflows}{Logical; if TRUE (default), a dataflow that does
+not serve the indicator is followed by the other dataflows that may; if
+FALSE, only \code{dataflow} (or the one detected) is requested.}
+
+\item{subnational}{Logical; if FALSE (default), the subnational dataflows
+are restricted (see \code{\link{unicefData}}): one requested first is an
+error of class \code{unicef_invalid_request}, and the fallbacks leave
+them out. TRUE allows them.}
 }
 \value{
 A tibble of raw SDMX data, or an empty tibble if no data found.

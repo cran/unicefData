@@ -21,7 +21,7 @@
 # Configuration
 # ============================================================================
 
-.metadata_config <- new.env()
+.metadata_config <- new.env(parent = emptyenv())
 .metadata_config$BASE_URL <- "https://sdmx.data.unicef.org/ws/public/sdmxapi/rest"
 .metadata_config$AGENCY <- "UNICEF"
 .metadata_config$CACHE_DIR <- NULL
@@ -41,7 +41,7 @@
 #' @return Invisibly returns the path to the cache directory.
 #' @export
 #' @examples
-#' \donttest{
+#' \dontrun{
 #' # Use temporary cache (default, no files created in home directory)
 #' set_metadata_cache()
 #'
@@ -890,7 +890,7 @@ compare_vintages <- function(vintage1, vintage2 = NULL, cache_dir = NULL) {
 #' @return Logical indicating if sync was performed
 #' @export
 #' @examples
-#' \donttest{
+#' \dontrun{
 #' # Check every 30 days (default)
 #' ensure_metadata()
 #' 
@@ -948,7 +948,8 @@ ensure_metadata <- function(max_age_days = 30, verbose = FALSE, cache_dir = NULL
 #' @return Character string of XML content
 #' @keywords internal
 .fetch_xml <- function(url, retries = 3L) {
-  ua <- httr::user_agent("unicefData/0.2.0 (+https://github.com/unicef-drp/unicefData)")
+  ua <- httr::user_agent(paste0("unicefData/", utils::packageVersion("unicefData"),
+                                 " (+https://github.com/unicef-drp/unicefData)"))
   
   for (attempt in seq_len(retries)) {
     tryCatch({
